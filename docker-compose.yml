@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: opti-cache-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=opticache
+    networks:
+      - opti-cache-network
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: opti-cache-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    networks:
+      - opti-cache-network
+
+  web-api:
+    build:
+      context: ./node-api
+      dockerfile: Dockerfile
+    container_name: opti-cache-web-api
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongodb:27017/opticache
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - ML_ENGINE_URL=http://ml-engine:8000
+    depends_on:
+      - mongodb
+      - redis
+      - ml-engine
+    volumes:
+      - ./node-api:/app
+      - /app/node_modules
+    networks:
+      - opti-cache-network
+
+  ml-engine:
+    build:
+      context: ./ml-engine
+      dockerfile: Dockerfile
+    container_name: opti-cache-ml-engine
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/opticache
+    depends_on:
+      - mongodb
+    volumes:
+      - ./ml-engine:/app
+    networks:
+      - opti-cache-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  opti-cache-network:
+    driver: bridge
