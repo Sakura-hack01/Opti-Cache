@@ -1,44 +1,54 @@
 const AccessLog = require('../models/AccessLog');
 
 /**
+ * Extract resource identifier cleanly from Express route params or path
+ */
+function extractResourceId(req) {
+  if (req.params && req.params.id) {
+    return req.params.id;
+  }
+  const segments = (req.path || '').split('/').filter(Boolean);
+  if (segments.length === 0) return 'collection';
+  if (segments[0] === 'category') {
+    return `category:${segments[1] || 'all'}`;
+  }
+  return segments[0];
+}
+
+/**
  * Middleware to track user access patterns
  * Logs every request with timestamp, user, endpoint, and resource accessed
  */
 const tracker = async (req, res, next) => {
   const startTime = Date.now();
 
-  // Extract user and session info from headers or session
   const userId = req.headers['x-user-id'] || 'anonymous';
   const sessionId = req.headers['x-session-id'] || req.sessionID || 'default-session';
 
-  // Store original send function
   const originalSend = res.send;
 
-  // Override send to capture response
   res.send = function (data) {
     const responseTime = Date.now() - startTime;
+    const resourceId = extractResourceId(req);
 
-    // Log the access asynchronously (don't block response)
+    // Log access asynchronously without blocking the HTTP response
     setImmediate(async () => {
       try {
-        const logEntry = {
+        await AccessLog.create({
           userId,
           sessionId,
           endpointId: `${req.method}:${req.path}`,
-          resourceId: req.params.id || 'collection',
+          resourceId,
           resourceType: req.baseUrl.split('/').pop() || 'unknown',
           timestamp: new Date(),
           cacheHit: req.cacheHit || false,
           responseTime,
-        };
-
-        await AccessLog.create(logEntry);
+        });
       } catch (error) {
-        console.error('Error logging access:', error);
+        console.error('Error logging access:', error.message);
       }
     });
 
-    // Call original send
     originalSend.call(this, data);
   };
 

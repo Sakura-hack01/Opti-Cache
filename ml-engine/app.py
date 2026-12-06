@@ -2,8 +2,13 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import Optional, List
 import os
+from datetime import datetime, timezone
 from engine.predictor import CachePredictor
-from datetime import datetime
+
+
+def _utc_iso():
+    return datetime.now(timezone.utc).isoformat()
+
 
 app = FastAPI(
     title="Opti-Cache ML Engine",
@@ -11,7 +16,6 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Initialize predictor
 MONGODB_URI = os.getenv('MONGODB_URI', 'mongodb://localhost:27017/opticache')
 predictor = CachePredictor(MONGODB_URI)
 
@@ -38,7 +42,7 @@ async def root():
         "service": "Opti-Cache ML Engine",
         "status": "running",
         "version": "1.0.0",
-        "timestamp": datetime.utcnow().isoformat()
+        "timestamp": _utc_iso()
     }
 
 
@@ -46,28 +50,24 @@ async def root():
 async def health_check():
     """Detailed health check"""
     try:
-        # Test MongoDB connection
         predictor.access_logs.find_one()
         db_status = "connected"
-    except Exception as e:
-        db_status = f"error: {str(e)}"
-    
+    except Exception as exc:
+        db_status = f"error: {str(exc)}"
+
     return {
         "status": "healthy",
         "database": db_status,
         "model_status": "ready" if predictor.optimizer.model is not None else "untrained",
         "last_train_time": predictor.last_train_time.isoformat() if predictor.last_train_time else None,
-        "timestamp": datetime.utcnow().isoformat()
+        "timestamp": _utc_iso()
     }
 
 
 @app.post("/predict", response_model=PredictionResponse)
 async def predict_next_access(request: PredictionRequest):
     """
-    Predict which resources the user is likely to access next
-    
-    This endpoint uses Bayesian Optimization to predict the most likely
-    resources a user will request based on their access patterns.
+    Predict which resources the user is likely to access next using Bayesian Optimization.
     """
     try:
         predictions = predictor.predict_next_resources(
@@ -76,54 +76,49 @@ async def predict_next_access(request: PredictionRequest):
             current_resource=request.current_resource,
             top_k=request.top_k
         )
-        
+
         return PredictionResponse(
             user_id=request.user_id,
             session_id=request.session_id,
             predictions=predictions,
-            timestamp=datetime.utcnow().isoformat()
+            timestamp=_utc_iso()
         )
-    
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Prediction failed: {str(e)}")
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Prediction failed: {str(exc)}")
 
 
 @app.post("/train/{user_id}")
 async def train_model(user_id: str):
     """
-    Manually trigger model training for a specific user
+    Manually trigger model training for a specific user.
     """
     try:
         success = predictor.train_model(user_id)
-        
         if success:
             return {
                 "success": True,
                 "message": f"Model trained successfully for user {user_id}",
-                "timestamp": datetime.utcnow().isoformat()
+                "timestamp": _utc_iso()
             }
-        else:
-            return {
-                "success": False,
-                "message": "Not enough data to train model",
-                "timestamp": datetime.utcnow().isoformat()
-            }
-    
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Training failed: {str(e)}")
+        return {
+            "success": False,
+            "message": "Not enough data to train model",
+            "timestamp": _utc_iso()
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Training failed: {str(exc)}")
 
 
 @app.get("/stats/{user_id}")
 async def get_user_stats(user_id: str):
     """
-    Get access statistics for a specific user
+    Get access statistics for a specific user.
     """
     try:
         history = predictor.get_user_access_history(user_id, session_id='all', lookback_hours=24)
-        
-        unique_resources = set([log['resourceId'] for log in history])
+        unique_resources = {log['resourceId'] for log in history}
         cache_hits = sum(1 for log in history if log.get('cacheHit', False))
-        
+
         return {
             "user_id": user_id,
             "total_requests": len(history),
@@ -131,11 +126,10 @@ async def get_user_stats(user_id: str):
             "cache_hits": cache_hits,
             "cache_hit_rate": f"{(cache_hits / len(history) * 100):.2f}%" if len(history) > 0 else "0%",
             "model_trained": predictor.optimizer.model is not None,
-            "timestamp": datetime.utcnow().isoformat()
+            "timestamp": _utc_iso()
         }
-    
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Stats retrieval failed: {str(e)}")
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Stats retrieval failed: {str(exc)}")
 
 
 if __name__ == "__main__":

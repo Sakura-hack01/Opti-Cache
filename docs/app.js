@@ -16,19 +16,20 @@
 
   const ARCH_NODES = {
     tracker: {
-      file: 'tracker.js · AccessLog.js',
+      file: 'node-api/middleware/tracker.js · node-api/models/AccessLog.js',
       title: 'Non-Blocking Request Telemetry Interceptor',
       summary:
-        'Intercepts Express responses on /api/materials by wrapping res.send. Measures exact millisecond latency and persists userId, sessionId, endpointId, resourceId, cacheHit, and responseTime into MongoDB inside setImmediate() so logging adds zero blocking delay.',
+        'Intercepts Express responses on /api/materials by wrapping res.send. Parses the resource ID cleanly from route params or path, measures exact millisecond latency, and persists userId, sessionId, endpointId, resourceId, cacheHit, and responseTime into MongoDB inside setImmediate().',
       endpoints: 'Headers: x-user-id, x-session-id · Schema: AccessLog (indexed on userId + timestamp)',
-      code: `// tracker.js — asynchronous non-blocking telemetry
+      code: `// node-api/middleware/tracker.js — asynchronous non-blocking telemetry
 res.send = function (data) {
   const responseTime = Date.now() - startTime;
+  const resourceId = extractResourceId(req);
   setImmediate(async () => {
     await AccessLog.create({
       userId, sessionId,
       endpointId: \`\${req.method}:\${req.path}\`,
-      resourceId: req.params.id || 'collection',
+      resourceId,
       cacheHit: req.cacheHit || false,
       responseTime
     });
@@ -37,69 +38,70 @@ res.send = function (data) {
 };`
     },
     api: {
-      file: 'server.js · data.js · redis.js',
+      file: 'node-api/server.js · node-api/routes/data.js · node-api/config/redis.js',
       title: 'Express API & Redis Look-Aside Cache',
       summary:
-        'Serves catalog queries via Redis look-aside caching with configurable CACHE_TTL (default 3600s) and LRU eviction (maxmemory 256mb, allkeys-lru in docker-compose.yml). Cache hits resolve directly from Redis memory; misses fall back to MongoDB and populate Redis.',
-      endpoints: 'GET /health · GET /api/materials · GET /api/materials/:id · GET /api/materials/category/:category · GET /api/stats',
-      code: `// data.js — Redis look-aside read path
+        'Serves catalog queries via Redis look-aside caching with configurable CACHE_TTL (default 3600s) and LRU eviction (maxmemory 256mb, allkeys-lru in docker-compose.yml). Validates ObjectIds cleanly and invalidates collection/category caches on POST.',
+      endpoints: 'GET /health · GET /api/materials · GET /api/materials/category/:category · GET /api/materials/:id · GET /api/stats',
+      code: `// node-api/routes/data.js — Redis look-aside read path
 const cached = await redisClient.get(cacheKey);
 if (cached) {
   req.cacheHit = true;
   return res.json({ success: true, source: 'cache', data: JSON.parse(cached) });
 }
 const material = await Material.findById(id).lean();
-await redisClient.setEx(cacheKey, parseInt(process.env.CACHE_TTL) || 3600, JSON.stringify(material));
+await redisClient.setEx(cacheKey, cacheTtl, JSON.stringify(material));
 req.cacheHit = false;`
     },
     prefetch: {
-      file: 'prefetchTrigger.js',
+      file: 'node-api/middleware/prefetchTrigger.js',
       title: 'Asynchronous Confidence-Gated Cache Pre-Warmer',
       summary:
-        'Executes in setImmediate() alongside the active request with a strict 2000ms axios timeout. Queries the Python ML engine POST /predict endpoint, verifies whether each predicted key is absent from Redis, and hydrates missing predictions from MongoDB before the next click arrives.',
+        'Executes in setImmediate() on GET requests with a strict 2000ms axios timeout. Queries POST /predict, filters out predictions below PREFETCH_THRESHOLD (0.6 default), verifies whether each predicted key is absent from Redis, and hydrates missing predictions from MongoDB.',
       endpoints: 'Calls POST ${ML_ENGINE_URL}/predict (timeout: 2000ms) -> redisClient.setEx(material:{id})',
-      code: `// prefetchTrigger.js — silent background cache warming
+      code: `// node-api/middleware/prefetchTrigger.js — threshold-gated warming
+const minProb = parseFloat(process.env.PREFETCH_THRESHOLD || '0.6');
 const response = await axios.post(\`\${mlEngineUrl}/predict\`, {
-  user_id: userId,
-  session_id: sessionId,
-  current_resource: req.params.id
+  user_id: userId, session_id: sessionId, current_resource: currentResource
 }, { timeout: 2000 });
 
 for (const prediction of (response.data.predictions || [])) {
+  if (prediction.probability < minProb) continue;
   const cacheKey = \`material:\${prediction.resource_id}\`;
   if (!(await redisClient.get(cacheKey))) {
     const material = await Material.findById(prediction.resource_id).lean();
-    if (material) await redisClient.setEx(cacheKey, ttl, JSON.stringify(material));
+    if (material) await redisClient.setEx(cacheKey, cacheTtl, JSON.stringify(material));
   }
 }`
     },
     ml: {
-      file: 'app.py · predictor.py · bayesian_optimizer.py',
+      file: 'ml-engine/app.py · ml-engine/engine/predictor.py · ml-engine/engine/bayesian_optimizer.py',
       title: 'FastAPI + BoTorch Gaussian Process Inference Engine',
       summary:
-        'Extracts a 4-dimensional behavioral tensor per resource [time_since_last, frequency, time_of_day, sequence_position], standardizes features, fits a SingleTaskGP surrogate via ExactMarginalLogLikelihood (retraining every 5 minutes once >=10 logs exist), and ranks candidate accesses via sigmoid posterior & UpperConfidenceBound.',
+        'Extracts a 4-dimensional behavioral tensor [time_since_last, frequency, time_of_day, sequence_position], persists raw feature normalization stats for inference, fits float64 SingleTaskGP via ExactMarginalLogLikelihood, and ranks candidates via Upper Confidence Bound.',
       endpoints: 'GET /health · POST /predict · POST /train/{user_id} · GET /stats/{user_id}',
-      code: `# bayesian_optimizer.py — Gaussian Process & UCB
-self.train_x = (self.train_x - self.train_x.mean(dim=0)) / (self.train_x.std(dim=0) + 1e-8)
-self.model = SingleTaskGP(self.train_x, self.train_y)
-mll = ExactMarginalLogLikelihood(self.model.likelihood, self.model)
-fit_gpytorch_model(mll)
+      code: `# ml-engine/engine/bayesian_optimizer.py — Gaussian Process & UCB
+self.x_mean = raw_x.mean(dim=0)
+self.x_std = raw_x.std(dim=0) + 1e-8
+self.train_x = (raw_x - self.x_mean) / self.x_std
 
-posterior = self.model.posterior(x_test)
-probability = torch.sigmoid(posterior.mean).item()
-ucb = UpperConfidenceBound(self.model, beta=2.0)`
+self.model = SingleTaskGP(self.train_x, self.train_y)
+fit_gpytorch_mll(ExactMarginalLogLikelihood(self.model.likelihood, self.model))
+
+posterior = self.model.posterior((x_test - self.x_mean) / self.x_std)
+probability = torch.sigmoid(posterior.mean).item()`
     },
     db: {
-      file: 'Material.js · AccessLog.js · database.js',
+      file: 'node-api/models/Material.js · node-api/models/AccessLog.js · node-api/config/database.js',
       title: 'MongoDB Persistent Catalog & Behavioral Telemetry Store',
       summary:
         'Stores indexed Material documents (category + name compound index) alongside high-throughput AccessLog records (compound indexes on userId + timestamp and sessionId + timestamp) across a 72-hour training lookback window.',
       endpoints: 'MongoDB 7.0 (port 27017) · Database: opticache · Collections: materials, accesslogs',
-      code: `// AccessLog.js — indexed behavioral schema
+      code: `// node-api/models/AccessLog.js — indexed behavioral schema
 accessLogSchema.index({ userId: 1, timestamp: -1 });
 accessLogSchema.index({ sessionId: 1, timestamp: -1 });
 
-// predictor.py — 72h training window query
+// ml-engine/engine/predictor.py — 72h training window query
 history = list(self.access_logs.find({
   'userId': user_id,
   'timestamp': {'$gte': cutoff_time}

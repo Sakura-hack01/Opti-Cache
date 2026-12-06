@@ -96,12 +96,14 @@ app.use((req, res) => {
   });
 });
 
-// Start server
-initializeApp().then(() => {
-  app.listen(PORT, () => {
-    console.log(`🚀 Opti-Cache API running on port ${PORT}`);
-    console.log(`📊 Stats available at http://localhost:${PORT}/api/stats`);
+// Start server when executed directly
+if (require.main === module) {
+  initializeApp().then(() => {
+    app.listen(PORT, () => {
+      console.log(`🚀 Opti-Cache API running on port ${PORT}`);
+      console.log(`📊 Stats available at http://localhost:${PORT}/api/stats`);
+    });
   });
-});
+}
 
 module.exports = app;

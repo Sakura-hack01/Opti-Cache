@@ -77,7 +77,7 @@ Traditional caches (LRU/LFU) are reactive: they only populate an item after a us
 - Node.js 20+ and Python 3.11+ (for local execution)
 - Running MongoDB and Redis instances (or Docker & Docker Compose)
 
-### Local Development Setup
+### Quick Start with Docker
 
 1. **Clone the repository**:
    ```bash
@@ -85,24 +85,38 @@ Traditional caches (LRU/LFU) are reactive: they only populate an item after a us
    cd Opti-Cache
    ```
 
-2. **Install and start the Node.js API** (expects `MONGODB_URI`, `REDIS_HOST`, `REDIS_PORT`, `ML_ENGINE_URL`, and optional `CACHE_TTL` in `.env`):
+2. **Start all services**:
    ```bash
+   docker compose up -d --build
+   ```
+
+3. **Run the benchmark suite**:
+   ```bash
+   python tests/latency_test.py
+   ```
+
+### Local Development Setup
+
+1. **Install and start the Node.js API**:
+   ```bash
+   cd node-api
    npm install
+   cp .env.example .env
    npm run dev
    ```
 
-3. **Install and start the Python ML Engine** in a second terminal:
+2. **Install and start the Python ML Engine** in a second terminal:
    ```bash
+   cd ml-engine
    pip install -r requirements.txt
+   cp .env.example .env
    uvicorn app:app --host 0.0.0.0 --port 8000 --reload
    ```
 
-4. **Run the benchmark test script**:
+3. **Run the benchmark test script** from the repository root:
    ```bash
-   python latency_test.py
+   python tests/latency_test.py
    ```
-
-> **Note on `docker-compose.yml` & `start.sh`:** Source files in this repository are organized flat at the root, whereas `docker-compose.yml` expects `./node-api` and `./ml-engine` build contexts (and `start.sh` prints `tests/latency_test.py`). Arrange services into those subdirectories or adjust `docker-compose.yml` context/volume paths before running `docker-compose up --build`.
 
 ---
 
@@ -143,32 +157,45 @@ Under pure uniform randomness where no temporal pattern exists, predictive pre-w
 ```text
 Opti-Cache/
 ├── .github/workflows/
-│   └── deploy-pages.yml      # GitHub Pages auto-deployment workflow
-├── docs/                     # GitHub Pages static Observatory
+│   └── deploy-pages.yml          # GitHub Pages auto-deployment workflow
+├── docs/                         # GitHub Pages static Observatory
 │   ├── .nojekyll
-│   ├── index.html            # HEC Paris-inspired institutional UI
-│   ├── styles.css            # HEC palette (#003a70, #296297, #05aabb, #f2f9fe)
-│   ├── simulator.js          # Client-side Cholesky GP & LRU simulator
-│   └── app.js                # HiDPI Canvas charts & source inspector
-├── server.js                 # Express server & /api/stats endpoint
-├── data.js                   # Material routes & Redis look-aside handlers
-├── tracker.js                # Non-blocking AccessLog middleware
-├── prefetchTrigger.js        # Asynchronous FastAPI /predict cache warmer
-├── database.js               # Mongoose connection helper
-├── redis.js                  # Redis client initialization
-├── Material.js               # Material Mongoose schema
-├── AccessLog.js              # Compound-indexed AccessLog schema
-├── app.py                    # FastAPI ML service entry point
-├── predictor.py              # 4D behavioral feature extractor & training loop
-├── bayesian_optimizer.py     # BoTorch SingleTaskGP & UpperConfidenceBound
-├── latency_test.py           # Cold vs. Opti-Cache benchmark runner
-├── docker-compose.yml        # Multi-service orchestration manifest
-├── Dockerfile                # Python ML container definition
-├── package.json              # Node.js dependencies
-├── requirements.txt          # Python ML dependencies
-├── QUICK_REFERENCE.md        # Operator command summary
-├── SETUP_GUIDE.md            # Detailed setup instructions
-└── TERMINAL_GUIDE.md         # CLI workflow reference
+│   ├── index.html                # HEC Paris-inspired institutional UI
+│   ├── styles.css                # HEC palette (#003a70, #296297, #05aabb, #f2f9fe)
+│   ├── simulator.js              # Client-side Cholesky GP & LRU simulator
+│   └── app.js                    # HiDPI Canvas charts & source inspector
+├── node-api/                     # Express Backend API
+│   ├── Dockerfile
+│   ├── package.json
+│   ├── .env.example
+│   ├── server.js                 # Main Express server & /api/stats endpoint
+│   ├── config/
+│   │   ├── database.js           # Mongoose connection helper
+│   │   └── redis.js              # Redis client initialization
+│   ├── middleware/
+│   │   ├── tracker.js            # Non-blocking AccessLog middleware
+│   │   └── prefetchTrigger.js    # Asynchronous threshold-gated cache warmer
+│   ├── models/
+│   │   ├── Material.js           # Material Mongoose schema
+│   │   └── AccessLog.js          # Compound-indexed AccessLog schema
+│   └── routes/
+│       └── data.js               # Material routes & Redis look-aside handlers
+├── ml-engine/                    # Python FastAPI ML Service
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   ├── .env.example
+│   ├── app.py                    # FastAPI ML service entry point
+│   └── engine/
+│       ├── __init__.py
+│       ├── bayesian_optimizer.py # BoTorch SingleTaskGP & UpperConfidenceBound
+│       └── predictor.py          # 4D feature extractor & training loop
+├── tests/
+│   └── latency_test.py           # Cold vs. Opti-Cache benchmark runner
+├── docker-compose.yml            # Multi-service orchestration manifest
+├── start.sh                      # Startup & health check helper
+├── QUICK_REFERENCE.md            # Operator command summary
+├── SETUP_GUIDE.md                # Detailed setup instructions
+└── TERMINAL_GUIDE.md             # CLI workflow reference
 ```
 
 ---
@@ -177,7 +204,7 @@ Opti-Cache/
 
 ### Environment Variables
 
-**Node.js API (`.env`):**
+**Node.js API (`node-api/.env`):**
 ```env
 NODE_ENV=development
 PORT=3000
@@ -186,18 +213,19 @@ REDIS_HOST=localhost
 REDIS_PORT=6379
 ML_ENGINE_URL=http://localhost:8000
 CACHE_TTL=3600
+PREFETCH_THRESHOLD=0.6
 ```
 
-**Python ML Engine:**
+**Python ML Engine (`ml-engine/.env`):**
 ```env
 MONGODB_URI=mongodb://localhost:27017/opticache
 ```
 
 ### Key Tuning Points
 
-- **Retrain interval (`predictor.py`)**: Adjust `self.train_interval = timedelta(minutes=5)`.
-- **Prediction count (`app.py` / `prefetchTrigger.js`)**: Set `top_k` in `/predict` payload (defaults to `3` in `app.py`).
-- **Confidence gating (`prefetchTrigger.js`)**: Add a probability gate (for example `if (prediction.probability > 0.6)`) inside the `predictions` loop before warming Redis, matching the live threshold $\tau$ explored in `docs/simulator.js`.
+- **Retrain interval (`ml-engine/engine/predictor.py`)**: Adjust `self.train_interval = timedelta(minutes=5)`.
+- **Prediction count (`ml-engine/app.py`)**: Set `top_k` in `/predict` payload (defaults to `3`).
+- **Confidence gating (`node-api/middleware/prefetchTrigger.js`)**: Set `PREFETCH_THRESHOLD` (defaults to `0.6`) to drop low-confidence speculative warming before writing to Redis, matching the live threshold $\tau$ explored in `docs/simulator.js`.
 
 ---
 
