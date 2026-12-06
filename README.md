@@ -277,3 +277,14 @@ Contributions are welcome! Please feel free to submit issues and pull requests.
 
 - Built with BoTorch and GPyTorch for Bayesian optimization
 - Inspired by modern caching strategies and predictive systems
+
+## 🌐 Interactive Observatory (GitHub Pages)
+
+The [`docs/`](docs/) directory contains a static, browser-native **OptiCache Observatory** & live Gaussian Process cache simulator ready for GitHub Pages (configured via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)).
+
+To publish on GitHub Pages:
+1. Push your changes to the `main` branch.
+2. In your GitHub repository go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions** (or **Deploy from a branch** → `main` / `/docs`).
+4. Preview locally anytime by serving `docs/` (for example: `python -m http.server 8080 -d docs`).
+

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OptiCache Observatory — Anticipatory &amp; Carbon-Aware Bayesian Memory</title>
+  <meta name="description" content="OptiCache: An open systems research observatory and live Bayesian Gaussian Process cache simulator transforming reactive memory into anticipatory, carbon-aware digital infrastructure.">
+  <meta name="theme-color" content="#003a70">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="sr-only" href="#observatory">Skip to Live Observatory</a>
+
+  <!-- Authentic HEC Paris Fixed White Header (76px) -->
+  <header class="hec-header">
+    <div class="hec-header__inner">
+      <div class="hec-header__left">
+        <button id="menu-toggle" class="hec-menu-btn" type="button" aria-expanded="false" aria-controls="hec-megamenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="15" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+            <circle cx="19" cy="12" r="3" />
+          </svg>
+          <span>MENU</span>
+        </button>
+
+        <div class="hec-mode-switch" aria-label="View mode">
+          <a href="#observatory" class="is-active">LIVE</a>
+          <span class="sep">|</span>
+          <a href="https://github.com/Sakura-hack01/Opti-Cache" target="_blank" rel="noopener noreferrer">REPO</a>
+        </div>
+      </div>
+
+      <a href="#top" class="hec-logo" aria-label="OptiCache Bayesian Lab Home">
+        <span class="hec-logo__main">OPTICACHE</span>
+        <span class="hec-logo__sub">Bayesian Lab</span>
+      </a>
+
+      <div class="hec-header__right">
+        <a href="#observatory">Simulator</a>
+        <a href="https://github.com/Sakura-hack01/Opti-Cache" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Width #003a70 Slide-Down Mega Menu -->
+  <nav id="hec-megamenu" class="hec-megamenu" aria-label="Main institutional navigation">
+    <div class="container-hec hec-megamenu__grid">
+      <div class="hec-megamenu__col">
+        <h4>Research Thesis</h4>
+        <ul>
+          <li><a href="#thesis">Why Reactive Caching Fails</a></li>
+          <li><a href="#observatory">Carbon-Aware Foresight</a></li>
+          <li><a href="#research">Knowledge Briefs</a></li>
+        </ul>
+      </div>
+      <div class="hec-megamenu__col">
+        <h4>Interactive Lab</h4>
+        <ul>
+          <li><a href="#observatory">Gaussian Process Simulator</a></li>
+          <li><a href="#observatory">4D Behavioral Tensor Matrix</a></li>
+          <li><a href="#observatory">Live Redis Warmup Stream</a></li>
+        </ul>
+      </div>
+      <div class="hec-megamenu__col">
+        <h4>Codebase Pipeline</h4>
+        <ul>
+          <li><a href="#architecture">tracker.js &amp; AccessLog</a></li>
+          <li><a href="#architecture">Express + Redis Look-Aside</a></li>
+          <li><a href="#architecture">BoTorch SingleTaskGP</a></li>
+        </ul>
+      </div>
+      <div class="hec-megamenu__col">
+        <h4>Open Source</h4>
+        <ul>
+          <li><a href="#benchmarks">Latency Benchmarks</a></li>
+          <li><a href="#benchmarks">API Endpoints Reference</a></li>
+          <li><a href="https://github.com/Sakura-hack01/Opti-Cache" target="_blank" rel="noopener noreferrer">Opti-Cache Repository ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- 1. Hero Visual + Anchored Two-Tier HEC Block -->
+    <section class="hec-hero">
+      <div class="hec-hero__visual">
+        <canvas id="hero-horizon-canvas" aria-hidden="true"></canvas>
+        <div class="hec-hero__atmosphere">
+          <span class="hec-hero__tag">Anticipatory Memory · Carbon-Aware Infrastructure</span>
+          <h1 class="hec-hero__caption">Memory That Thinks Before You Ask.</h1>
+        </div>
+      </div>
+
+      <!-- Signature HEC Overlapping 6-Column Pillar Strip + #003a70 Prompt Box -->
+      <div class="top-home-content">
+        <div class="top-home-links" role="navigation" aria-label="Six Observatory Pillars">
+          <a href="#research" class="top-home-link top-home-link--1">Bayesian<br>Surrogate</a>
+          <a href="#observatory" class="top-home-link top-home-link--2">Live GP<br>Simulator</a>
+          <a href="#observatory" class="top-home-link top-home-link--3">4D Feature<br>Tensor</a>
+          <a href="#benchmarks" class="top-home-link top-home-link--4">Carbon<br>Conservation</a>
+          <a href="#architecture" class="top-home-link top-home-link--5">System<br>Architecture</a>
+          <a href="#benchmarks" class="top-home-link top-home-link--6">Benchmarks<br>&amp; API</a>
+        </div>
+
+        <div class="top-home-prompt">
+          <h2 class="top-home-prompt__title">Transform Reactive Caching into Predictive Intelligence</h2>
+          <p class="top-home-prompt__sub">
+            OptiCache learns human access trajectories with Gaussian Processes and Upper Confidence Bound acquisition—pre-warming
+            Redis before misses occur to compress tail latency and eliminate wasted datacenter queries.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Lead Thesis Feature Band (Mirrors HEC Institute .lead-news-block) -->
+    <section id="thesis" class="lead-thesis-section">
+      <div class="lead-news-block">
+        <div class="container-hec lead-news-block__inner">
+          <article class="lead-news-card">
+            <span class="cartridge">01 · Core Objective</span>
+            <h2 class="lead-news-card__h4" style="margin-top:0.85rem;">
+              Every Cache Miss Is Wasted Energy Waiting to Happen
+            </h2>
+            <p>
+              Traditional LRU and LFU caches remain blind until a user pays a synchronous database stall.
+              OptiCache pairs non-blocking request telemetry with continuous Bayesian inference—activating Redis
+              pre-warming only when posterior probability crosses your confidence threshold &tau;.
+            </p>
+            <a href="#observatory" class="hec-link">Explore the Live Observatory</a>
+          </article>
+
+          <aside class="lead-comparison-panel">
+            <h3>Paradigm Shift · Verified Targets</h3>
+            <div class="contrast-row">
+              <div class="contrast-col">
+                <strong>Reactive LRU / LFU</strong>
+                <ul>
+                  <li>Learns only after a cold miss</li>
+                  <li>Thrashes on cyclic loops &gt; RAM</li>
+                  <li>20–30% baseline hit rate documented</li>
+                </ul>
+              </div>
+              <div class="contrast-col">
+                <strong>OptiCache GP + UCB</strong>
+                <ul>
+                  <li>0 ms critical-path blocking</li>
+                  <li>Gate &tau; halts random waste</li>
+                  <li>60–80% target warm hit rate</li>
+                </ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <hr class="hec-divider">
+    </section>
+
+    <!-- 3. OptiCache MediaHub "Dare" Observatory (#f2f9fe + Rounded 16-20px + Lora) -->
+    <section id="observatory" class="dare-section">
+      <div class="container-wide">
+        <header class="dare-header">
+          <div class="dare-brand">
+            <span class="dare-brand__title">OptiCache Observatory</span>
+            <span class="dare-brand__script">dare</span>
+          </div>
+          <span class="dare-tagline">
+            Self-evolving Cholesky Gaussian Process inference &amp; equal-budget LRU comparison—live in your browser.
+          </span>
+        </header>
+
+        <!-- Featured 20px-Rounded Observatory Shell -->
+        <div class="dare-featured-shell">
+          <div class="dare-featured-banner">
+            <div>
+              <span class="dare-featured-banner__meta">Interactive Research Lab · Equal 8-Slot Cache Budget</span>
+              <h2>Test Bayesian Foresight Against Reactive Eviction in Real Time</h2>
+              <p>
+                Tune exploration &beta;, probability gate &tau;, and prefetch budget top_k across structured,
+                cyclic, burst, or noisy uniform workloads. Watch the GP refuse wasteful random prefetches cleanly.
+              </p>
+            </div>
+            <button id="btn-hero-benchmark" class="btn-pill-aqua" type="button">
+              Run 50-Request Benchmark →
+            </button>
+          </div>
+
+          <!-- Controls -->
+          <div class="observatory-toolbar">
+            <div class="control-group">
+              <label class="control-label" for="ctrl-scenario"><span>Workload Pattern</span></label>
+              <select id="ctrl-scenario" class="control-select">
+                <option value="focused" selected>Focused Session (10-item working set)</option>
+                <option value="cyclical">Cyclical Supply Loop (LRU Thrash Test)</option>
+                <option value="burst">Alternating Phase Bursts</option>
+                <option value="random">Uniform Random Noise (Stress Test)</option>
+              </select>
+              <span class="control-hint">Models <code>latency_test.py</code> &amp; cyclic edge loops</span>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="ctrl-beta">
+                <span>UCB Exploration (&beta;)</span>
+                <span class="control-value" id="val-beta">2.0</span>
+              </label>
+              <input id="ctrl-beta" class="control-range" type="range" min="0.2" max="4.0" step="0.2" value="2.0">
+              <span class="control-hint">Balances exploitation vs. uncertainty (<code>bayesian_optimizer.py</code>)</span>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="ctrl-threshold">
+                <span>Confidence Gate (&tau;)</span>
+                <span class="control-value" id="val-threshold">0.60</span>
+              </label>
+              <input id="ctrl-threshold" class="control-range" type="range" min="0.50" max="0.72" step="0.01" value="0.60">
+              <span class="control-hint">Minimum P(access) to warm Redis (<code>README.md</code>)</span>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="ctrl-topk">
+                <span>Top-K Budget</span>
+                <span class="control-value" id="val-topk">2</span>
+              </label>
+              <select id="ctrl-topk" class="control-select">
+                <option value="1">top_k = 1 (Ultra-frugal)</option>
+                <option value="2" selected>top_k = 2 (Balanced)</option>
+                <option value="3">top_k = 3 (Repo default)</option>
+                <option value="5">top_k = 5 (Aggressive lookahead)</option>
+              </select>
+              <span class="control-hint">Max concurrent predictions warmed per tick</span>
+            </div>
+          </div>
+
+          <div class="observatory-actions">
+            <div class="action-cluster">
+              <button id="btn-step" class="btn-sim btn-sim--primary" type="button">Step +1 Request</button>
+              <button id="btn-batch" class="btn-sim" type="button">Run +50 Requests</button>
+              <button id="btn-drift" class="btn-sim" type="button">Inject Pattern Drift ⚡</button>
+              <button id="btn-reset" class="btn-sim" type="button">Reset Session</button>
+            </div>
+            <div class="sim-badge-note" id="sim-status-note">
+              t=35 requests · GP trained · Equal 8-slot LRU vs OptiCache
+            </div>
+          </div>
+
+          <!-- Telemetry KPIs -->
+          <div class="kpi-strip">
+            <div class="kpi-cell">
+              <div class="kpi-cell__label">OptiCache Hit Rate</div>
+              <div class="kpi-cell__value" id="kpi-opti-hit">—</div>
+              <div class="kpi-cell__delta" id="kpi-opti-delta">LRU Baseline: —</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-cell__label">Avg Latency (Modeled)</div>
+              <div class="kpi-cell__value" id="kpi-latency">—</div>
+              <div class="kpi-cell__delta" id="kpi-lat-delta">LRU: —</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-cell__label">Misses Prevented</div>
+              <div class="kpi-cell__value" id="kpi-misses-saved">—</div>
+              <div class="kpi-cell__delta" id="kpi-misses-sub">LRU vs Opti</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-cell__label">Modeled Energy Impact</div>
+              <div class="kpi-cell__value kpi-cell__value--emerald" id="kpi-energy">—</div>
+              <div class="kpi-cell__delta" id="kpi-energy-sub">mWh vs sync DB</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-cell__label">Prefetch Precision</div>
+              <div class="kpi-cell__value" id="kpi-precision">—</div>
+              <div class="kpi-cell__delta" id="kpi-precision-sub">Hits / Warmed</div>
+            </div>
+          </div>
+
+          <!-- Dual Canvases -->
+          <div class="observatory-charts">
+            <div class="chart-panel">
+              <div class="chart-panel__head">
+                <h3 class="chart-panel__title">Gaussian Process Posterior &amp; UCB Acquisition</h3>
+                <div class="chart-legend">
+                  <span class="legend-item"><i class="legend-swatch" style="background:#003a70"></i> P(access)</span>
+                  <span class="legend-item"><i class="legend-swatch" style="background:rgba(5,170,187,0.45);height:8px"></i> &plusmn;2&sigma; Uncertainty</span>
+                  <span class="legend-item"><i class="legend-swatch" style="background:#ce9f4e"></i> UCB Score</span>
+                  <span class="legend-item"><i class="legend-swatch" style="background:#c8102e"></i> Gate &tau; / Warmed</span>
+                </div>
+              </div>
+              <div class="canvas-frame">
+                <canvas id="gp-canvas" aria-label="Interactive Gaussian Process Posterior Plot"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-panel">
+              <div class="chart-panel__head">
+                <h3 class="chart-panel__title">Hit-Rate Convergence</h3>
+                <div class="chart-legend">
+                  <span class="legend-item"><i class="legend-swatch" style="background:#003a70"></i> OptiCache</span>
+                  <span class="legend-item"><i class="legend-swatch" style="background:#64748b"></i> Reactive LRU</span>
+                </div>
+              </div>
+              <div class="canvas-frame">
+                <canvas id="trajectory-canvas" aria-label="Hit Rate Convergence Over Time"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Tensor Table & Stream Log -->
+          <div class="observatory-bottom">
+            <div class="feature-panel">
+              <h3 class="panel-subhead">Live 4D Behavioral Feature Matrix (Sorted by UCB)</h3>
+              <div class="table-scroll">
+                <table class="telemetry-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Material</th>
+                      <th>[t_last, freq, hour, seq]</th>
+                      <th>P(access)</th>
+                      <th>UCB</th>
+                      <th>Redis State</th>
+                    </tr>
+                  </thead>
+                  <tbody id="feature-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="log-panel">
+              <h3 class="panel-subhead">Async Telemetry &amp; Pre-Warm Stream</h3>
+              <div class="stream-log" id="stream-log" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Card MediaHub Dare Row (1 Vertical Frosted Card + 3 Horizontal #e3eff7 Cards) -->
+        <div class="dare-cards-row">
+          <article class="bk-card--vertical">
+            <span class="bk-glass-pill">Planetary Compute</span>
+            <div>
+              <h3>Why Energy-Bounded Prefetching Beats Naive Caching</h3>
+              <p>Confidence threshold &tau; operates as an energy circuit-breaker whenever query entropy spikes.</p>
+            </div>
+          </article>
+
+          <article class="bk-card--horizontal">
+            <div class="bk-card__thumb">SingleTaskGP · RBF Kernel</div>
+            <div class="bk-card__body">
+              <h3>Gaussian Process Posterior Over 4D Session Vectors</h3>
+              <span class="bk-card__meta">bayesian_optimizer.py · ExactMLL</span>
+            </div>
+          </article>
+
+          <article class="bk-card--horizontal">
+            <div class="bk-card__thumb">setImmediate · 2000ms Bound</div>
+            <div class="bk-card__body">
+              <h3>Zero-Blocking Middleware Isolation Under Load</h3>
+              <span class="bk-card__meta">tracker.js · prefetchTrigger.js</span>
+            </div>
+          </article>
+
+          <article class="bk-card--horizontal">
+            <div class="bk-card__thumb">Equal 8-Slot LRU Benchmark</div>
+            <div class="bk-card__body">
+              <h3>Breaking Cyclic Thrashing Without Extra Memory</h3>
+              <span class="bk-card__meta">simulator.js · latency_test.py</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Research Monographs — HEC 3-Column Staggered Overlapping Grid -->
+    <section id="research" class="news-section">
+      <div class="container-hec">
+        <h2 class="h-separator">Knowledge &amp; Research</h2>
+
+        <div class="news-staggered-grid">
+          <!-- Column 1: Text-only editorial card (authentic HEC Column 1 rhythm) -->
+          <article class="article-item">
+            <div class="article-item__content">
+              <span class="cartridge">Paper 01 · Bayesian</span>
+              <h3 class="article-item__title">Sequential Decision Theory Over Behavioral Tensors</h3>
+              <p class="article-item__excerpt">
+                Projecting access history into normalized time-since-last, capped frequency, hour-of-day, and sequence
+                rank lets <code>SingleTaskGP</code> model uncertainty &sigma;(x) alongside likelihood &mu;(x).
+              </p>
+              <a href="#monograph-drawer" class="hec-link" data-open-tab="bayesian">Read Formulation</a>
+            </div>
+          </article>
+
+          <!-- Column 2: Visual + Upward Overlapping White Block (-52px) -->
+          <article class="article-item article-item--overlapped">
+            <div class="article-item__visual">
+              <svg width="88" height="88" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="8" y="14" width="18" height="36" />
+                <rect x="38" y="14" width="18" height="36" stroke="#99eaec" />
+                <path d="M26 24h12M34 20l4 4-4 4M38 40H26M30 36l-4 4 4 4" stroke="#99eaec" />
+              </svg>
+            </div>
+            <div class="article-item__content">
+              <span class="cartridge cartridge--cyan">Paper 02 · Async</span>
+              <h3 class="article-item__title">Non-Blocking Inference &amp; Fail-Safe Degradation</h3>
+              <p class="article-item__excerpt">
+                Express serves Redis directly while dispatching MongoDB telemetry and 2,000ms-bounded ML predictions in
+                <code>setImmediate()</code>.
+              </p>
+              <a href="#monograph-drawer" class="hec-link" data-open-tab="async">Inspect Pipeline</a>
+            </div>
+          </article>
+
+          <!-- Column 3: Visual + Upward Overlapping White Block (-52px) -->
+          <article class="article-item article-item--overlapped">
+            <div class="article-item__visual article-item__visual--teal">
+              <svg width="88" height="88" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="32" cy="32" r="20" stroke="#99eaec" />
+                <path d="M20 38c6-12 14-18 24-18-2 10-8 18-24 18z" fill="rgba(153,234,236,0.25)" stroke="#ffffff" />
+              </svg>
+            </div>
+            <div class="article-item__content">
+              <span class="cartridge cartridge--olive">Paper 03 · Carbon</span>
+              <h3 class="article-item__title">Zero-Waste Conservation Through Threshold Gating</h3>
+              <p class="article-item__excerpt">
+                Pre-warming pays off only when prevented synchronous DB energy outweighs speculative async warm cost.
+              </p>
+              <a href="#monograph-drawer" class="hec-link" data-open-tab="carbon">View Proof</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Monograph Reader -->
+        <div id="monograph-drawer" class="monograph-reader">
+          <div class="monograph-tabs" role="tablist" aria-label="Research Monograph Switcher">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="bayesian">
+              I. GP Surrogate &amp; UCB
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="async">
+              II. Async Isolation
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="carbon">
+              III. Carbon Conservation
+            </button>
+          </div>
+
+          <article class="monograph-panel is-active" id="tab-bayesian" role="tabpanel">
+            <div>
+              <h3 style="font-family:var(--font-condensed);color:var(--hec-blue);margin-top:0;">
+                Gaussian Process Posterior &amp; Upper Confidence Bound
+              </h3>
+              <p>
+                <code>predictor.py</code> projects every candidate material into a normalized 4D state vector before
+                fitting a BoTorch <code>SingleTaskGP</code> via Exact Marginal Log-Likelihood. Candidates are scored
+                using Upper Confidence Bound acquisition (&beta; = 2.0 default).
+              </p>
+              <div class="equation-box">
+                f(x) ~ GP(0, k_RBF(x, x')) &nbsp;|&nbsp; P(access | x*) = &sigma;(&mu;*(x*)) &nbsp;|&nbsp; &alpha;_UCB(x*) = &mu;*(x*) + &radic;&beta; &middot; &sigma;*(x*)
+              </div>
+            </div>
+            <aside>
+              <ul class="spec-list">
+                <li><strong>Surrogate Model</strong>BoTorch SingleTaskGP + ExactMarginalLogLikelihood</li>
+                <li><strong>Cold-Start Guard</strong>Requires &ge; 10 logs before training (uniform 0.50 prior prior to 10)</li>
+                <li><strong>Retrain Cadence</strong>Every 5 minutes across a 72-hour MongoDB lookback window</li>
+              </ul>
+            </aside>
+          </article>
+
+          <article class="monograph-panel" id="tab-async" role="tabpanel">
+            <div>
+              <h3 style="font-family:var(--font-condensed);color:var(--hec-blue);margin-top:0;">
+                Critical Path Isolation &amp; Resilience
+              </h3>
+              <p>
+                <code>tracker.js</code> wraps <code>res.send</code> and logs inside <code>setImmediate()</code>, while
+                <code>prefetchTrigger.js</code> queries FastAPI <code>POST /predict</code> with a 2,000ms timeout and
+                silently handles <code>ECONNREFUSED</code> during ML engine startups.
+              </p>
+              <div class="equation-box">
+                T_client = T_redis (&lt;5ms) &nbsp;&perp;&nbsp; setImmediate( AccessLog.create + POST /predict + redis.setEx )
+              </div>
+            </div>
+            <aside>
+              <ul class="spec-list">
+                <li><strong>Deduplication</strong>Checks <code>redisClient.get(cacheKey)</code> before MongoDB fallback</li>
+                <li><strong>Invalidation</strong><code>POST /api/materials</code> invalidates <code>materials:all</code></li>
+                <li><strong>Indexed Queries</strong>Compound indexes on <code>(userId, timestamp)</code></li>
+              </ul>
+            </aside>
+          </article>
+
+          <article class="monograph-panel" id="tab-carbon" role="tabpanel">
+            <div>
+              <h3 style="font-family:var(--font-condensed);color:var(--hec-blue);margin-top:0;">
+                Energy-Bounded Predictive Caching
+              </h3>
+              <p>
+                Blind speculative prefetching wastes network bandwidth and electricity on noise. Gate &tau; ensures Redis
+                warming fires only when expected saved synchronous DB energy exceeds async prefetch overhead.
+              </p>
+              <div class="equation-box">
+                &Delta;E_net = N_prevented_misses &middot; E_sync_miss &minus; N_prefetches &middot; E_async_warm &gt; 0
+              </div>
+            </div>
+            <aside>
+              <ul class="spec-list">
+                <li><strong>Edge Autonomy</strong>Self-adapts to shifting session patterns without static rules</li>
+                <li><strong>Circuit-Breaker</strong>Gate &tau; halts prefetching on high-entropy uniform noise</li>
+                <li><strong>Open Verification</strong>Test locally via <code>latency_test.py</code></li>
+              </ul>
+            </aside>
+          </article>
+        </div>
+
+        <div class="section-cta-right">
+          <a href="#observatory" class="btn-arrow">
+            <span>Test Equations in Live Lab</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. System Architecture — #296297 Steel Band + 3-Col Bottom-Bar Selector Cards -->
+    <section id="architecture">
+      <div class="arch-header-band">
+        <div class="container-hec">
+          <h2 class="h-separator">System Architecture</h2>
+        </div>
+      </div>
+
+      <!-- Full-width #296297 Steel Band framing Floating White Code Inspector -->
+      <div class="arch-steel-band">
+        <div class="container-hec">
+          <div class="arch-featured-card" aria-live="polite">
+            <div>
+              <span class="cartridge cartridge--cyan">Verified Codebase Module</span>
+              <h3 id="insp-title">FastAPI + BoTorch Gaussian Process Inference Engine</h3>
+              <p class="arch-featured-file" id="insp-file">app.py · predictor.py · bayesian_optimizer.py</p>
+              <p id="insp-summary"></p>
+              <p style="font-size:0.85rem;"><strong>Interfaces:</strong> <code id="insp-endpoints"></code></p>
+            </div>
+            <pre class="code-block"><code id="insp-code"></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lower 5-Module Selector Grid with HEC 117px x 5px Bottom Accent Bar -->
+      <div class="arch-cards-band">
+        <div class="container-hec">
+          <div class="event-grid" role="list" aria-label="Inspectable OptiCache Modules">
+            <button class="event-item" type="button" data-node="tracker">
+              <div>
+                <span class="cartridge">01 · Middleware</span>
+                <h3 class="event-item__title">Tracker &amp; AccessLog</h3>
+                <p class="event-item__desc">Intercepts response timing asynchronously via <code>setImmediate</code>.</p>
+              </div>
+              <span class="hec-link">Inspect tracker.js</span>
+            </button>
+
+            <button class="event-item" type="button" data-node="api">
+              <div>
+                <span class="cartridge cartridge--amber">02 · Serving Layer</span>
+                <h3 class="event-item__title">Express + Redis Cache</h3>
+                <p class="event-item__desc">Look-aside read/write paths with configurable TTL &amp; LRU eviction.</p>
+              </div>
+              <span class="hec-link">Inspect data.js</span>
+            </button>
+
+            <button class="event-item" type="button" data-node="prefetch">
+              <div>
+                <span class="cartridge cartridge--cyan">03 · Pre-Warmer</span>
+                <h3 class="event-item__title">Async Prefetch Trigger</h3>
+                <p class="event-item__desc">2000ms-bounded prediction call warming uncached Redis keys.</p>
+              </div>
+              <span class="hec-link">Inspect prefetchTrigger.js</span>
+            </button>
+
+            <button class="event-item is-selected" type="button" data-node="ml">
+              <div>
+                <span class="cartridge">04 · ML Core</span>
+                <h3 class="event-item__title">BoTorch SingleTaskGP</h3>
+                <p class="event-item__desc">4D feature extraction, MLL fitting, and UCB candidate ranking.</p>
+              </div>
+              <span class="hec-link">Inspect bayesian_optimizer.py</span>
+            </button>
+
+            <button class="event-item" type="button" data-node="db">
+              <div>
+                <span class="cartridge cartridge--steel">05 · Telemetry Store</span>
+                <h3 class="event-item__title">MongoDB Schemas</h3>
+                <p class="event-item__desc">Compound-indexed AccessLogs and Material catalog storage.</p>
+              </div>
+              <span class="hec-link">Inspect AccessLog.js</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 2-Column Benchmark Tiles + Asymmetric API / #05aabb Teal Impact Box -->
+    <section id="benchmarks" class="benchmarks-section">
+      <div class="container-hec">
+        <div class="promo-two-col">
+          <article class="promo-tile">
+            <div>
+              <span class="promo-tile__kicker">Reproducible Test Suite</span>
+              <h3>Cold Cache vs. OptiCache Warmup</h3>
+              <p>
+                <code>latency_test.py</code> simulates 50-request sessions across 20 seeded materials, measuring
+                target <strong>20–40% hit-rate uplift</strong> and <strong>15–30% latency reduction</strong>.
+              </p>
+            </div>
+            <div>
+              <a href="#observatory" class="btn-arrow">
+                <span>Run Browser Simulation</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="promo-tile promo-tile--alt">
+            <div>
+              <span class="promo-tile__kicker">Containerized Infrastructure</span>
+              <h3>Deploy Full Stack via Docker Compose</h3>
+              <p>
+                Orchestrates MongoDB 7.0, Redis 7.2 (<code>256mb allkeys-lru</code>), Node.js API (:3000), and
+                FastAPI ML Engine (:8000) in a single bridge network.
+              </p>
+            </div>
+            <div>
+              <a href="https://github.com/Sakura-hack01/Opti-Cache" target="_blank" rel="noopener noreferrer" class="btn-arrow">
+                <span>Clone Opti-Cache on GitHub</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="impact-split">
+          <div class="api-box">
+            <h3>Service Endpoints &amp; Contracts</h3>
+            <table class="api-table">
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Endpoint</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Node (:3000)</td>
+                  <td><code>GET /api/materials/:id</code></td>
+                  <td>Look-aside Redis lookup + async telemetry &amp; prefetch</td>
+                </tr>
+                <tr>
+                  <td>Node (:3000)</td>
+                  <td><code>GET /api/stats</code></td>
+                  <td>Aggregated requests, cache hit rate &amp; mean latency</td>
+                </tr>
+                <tr>
+                  <td>FastAPI (:8000)</td>
+                  <td><code>POST /predict</code></td>
+                  <td>Top-K predicted next resources + 4D feature vectors</td>
+                </tr>
+                <tr>
+                  <td>FastAPI (:8000)</td>
+                  <td><code>POST /train/{user_id}</code></td>
+                  <td>Manual GP training on 72-hour MongoDB log history</td>
+                </tr>
+                <tr>
+                  <td>FastAPI (:8000)</td>
+                  <td><code>GET /health</code></td>
+                  <td>MongoDB connectivity &amp; GP model readiness state</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Signature #05aabb Solid Teal Impact Block (mirrors HEC Foundation Split) -->
+          <aside class="teal-impact-box">
+            <div>
+              <h3>Helping Eliminate Wasted Compute</h3>
+              <p style="font-size:0.9rem;margin:0;opacity:0.95;">
+                Every prevented cold query saves disk I/O, socket wait time, and excess datacenter power.
+              </p>
+              <div class="teal-impact-stat" id="teal-live-stat">
+                Live Session: +40.0 pts hit gain · 10.6% modeled energy saved
+              </div>
+            </div>
+            <a href="https://github.com/Sakura-hack01/Opti-Cache" target="_blank" rel="noopener noreferrer" class="btn-arrow btn-arrow--teal">
+              <span>Star / Fork Repository</span>
+              <span>↗</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Authentic HEC Paris 26% / 74% Architectural Footer -->
+  <footer class="hec-footer">
+    <div class="hec-footer__brand-col">
+      <div class="hec-logo" style="position:static;transform:none;">
+        <span class="hec-logo__main">OPTICACHE</span>
+        <span class="hec-logo__sub">Bayesian Lab</span>
+      </div>
+      <p style="font-size:0.82rem;opacity:0.82;margin-top:1rem;max-width:26ch;">
+        Anticipatory &amp; Carbon-Aware Predictive Caching Middleware
+      </p>
+    </div>
+
+    <div class="hec-footer__main-col">
+      <div class="hec-footer__cols">
+        <div>
+          <h4>Observatory</h4>
+          <ul>
+            <li><a href="#thesis">Research Thesis</a></li>
+            <li><a href="#observatory">Live GP Simulator</a></li>
+            <li><a href="#research">Knowledge Briefs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Architecture</h4>
+          <ul>
+            <li><a href="#architecture">Tracker &amp; Express</a></li>
+            <li><a href="#architecture">Async Prefetcher</a></li>
+            <li><a href="#architecture">BoTorch GP Core</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Verification</h4>
+          <ul>
+            <li><a href="#benchmarks">Latency Suite</a></li>
+            <li><a href="#benchmarks">REST API Contracts</a></li>
+            <li><a href="#observatory">Drift Stress Test</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Repository</h4>
+          <ul>
+            <li><a href="https://github.com/Sakura-hack01/Opti-Cache" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a></li>
+            <li><a href="https://github.com/Sakura-hack01/Opti-Cache/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
+            <li><a href="https://github.com/Sakura-hack01/Opti-Cache/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hec-footer__bottom">
+        <span>OptiCache Open Research · GitHub Pages Edition · Sakura-hack01/Opti-Cache</span>
+        <div class="stack-badges" aria-label="Core Technology Stack">
+          <span>BOTORCH</span>
+          <span>GPYTORCH</span>
+          <span>FASTAPI</span>
+          <span>NODE.JS</span>
+          <span>REDIS</span>
+          <span>MONGODB</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="simulator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

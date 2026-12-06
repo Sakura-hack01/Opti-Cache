@@ -1,0 +1,1697 @@
+/* ==========================================================================
+   OptiCache Observatory — Authentic HEC Paris (hec.edu) Design System
+   Colors: #003a70 (Primary HEC Blue), #296297 (Steel Band), #05aabb (Teal Impact),
+           #f2f9fe / #e3eff7 / #99eaec (MediaHub Dare), #031d35 / #0a3257 (Deep),
+           #03a8d8 / #aba17a / #8db335 / #ce9f4e / #fda11f (6 Pillar Accents),
+           #ffffff / #fafafa / #eeeeee / #cccccc / #333333 (Neutrals)
+   ========================================================================== */
+
+:root {
+  /* Core HEC Paris Colors */
+  --hec-blue: #003a70;
+  --hec-blue-dark: #002950;
+  --hec-about-2: #296297;
+  --hec-support: #05aabb;
+  --hec-support-dark: #048c9a;
+
+  /* MediaHub Dare Island */
+  --hec-aqua-bg: #f2f9fe;
+  --hec-aqua-card: #e3eff7;
+  --hec-aqua-pill: #99eaec;
+  --hec-aqua-hover: #28d3d8;
+  --hec-deep-1: #031d35;
+  --hec-deep-2: #0a3257;
+  --hec-meta: #384d61;
+
+  /* 6 Program / Pillar Accents */
+  --pillar-1: #03a8d8;
+  --pillar-2: #296297;
+  --pillar-3: #aba17a;
+  --pillar-4: #8db335;
+  --pillar-5: #ce9f4e;
+  --pillar-6: #fda11f;
+
+  /* Neutrals */
+  --hec-white: #ffffff;
+  --hec-gray-50: #fafafa;
+  --hec-border-light: #eeeeee;
+  --hec-border: #cccccc;
+  --hec-text: #333333;
+  --hec-text-dark: #141728;
+  --hec-muted: #5a6778;
+
+  /* Semantic Telemetry */
+  --sem-emerald: #0e7c66;
+  --sem-crimson: #c8102e;
+
+  /* Typography matching DINProCondensed, DINPro, Lora */
+  --font-condensed: "Barlow Condensed", "DIN Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-sans: "Barlow", "DM Sans", Arial, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --container-hec: 1020px;
+  --container-wide: 1360px;
+  --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--hec-text);
+  background-color: var(--hec-white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pillar-1);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.container-hec {
+  width: 100%;
+  max-width: var(--container-hec);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.container-wide {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ==========================================================================
+   HEC Signatures: Headings, .h-separator, .cartridge, .hec-link, .btn-arrow
+   ========================================================================== */
+.h-separator {
+  font-family: var(--font-condensed);
+  font-size: clamp(2rem, 3.3vw, 2.75rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  color: var(--hec-blue);
+  margin: 0 0 1.75rem;
+  position: relative;
+  padding-bottom: 0.9rem;
+}
+
+.h-separator::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 70px;
+  height: 3px;
+  background-color: var(--hec-blue);
+}
+
+.h-separator--light {
+  color: var(--hec-white);
+}
+
+.h-separator--light::after {
+  background-color: var(--hec-white);
+}
+
+.cartridge {
+  display: inline-block;
+  background-color: var(--hec-blue);
+  color: var(--hec-white);
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0;
+}
+
+.cartridge--cyan { background-color: var(--pillar-1); }
+.cartridge--amber { background-color: var(--pillar-6); color: var(--hec-text-dark); }
+.cartridge--olive { background-color: var(--pillar-4); color: var(--hec-text-dark); }
+.cartridge--steel { background-color: var(--hec-about-2); }
+
+/* HEC signature bottom-underlined link collapsing into right dash on hover */
+.hec-link {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-condensed);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hec-blue);
+  padding-bottom: 5px;
+}
+
+.hec-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--hec-blue);
+  transition: left var(--transition), opacity var(--transition);
+}
+
+.hec-link:hover::after {
+  left: calc(100% - 14px);
+  opacity: 0.8;
+}
+
+.hec-link--light {
+  color: var(--hec-white);
+}
+
+.hec-link--light::after {
+  background-color: var(--hec-white);
+}
+
+/* Sharp rectangular HEC Arrow Button (.btn-arrow) */
+.btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem;
+  background-color: var(--hec-blue);
+  color: var(--hec-white);
+  font-family: var(--font-condensed);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.45rem;
+  border: none;
+  border-radius: 0;
+  transition: padding var(--transition), background-color var(--transition), opacity var(--transition);
+}
+
+.btn-arrow:hover {
+  background-color: var(--hec-blue-dark);
+  padding-left: 1.65rem;
+  padding-right: 1.75rem;
+}
+
+.btn-arrow--teal {
+  background-color: transparent;
+  border: 1px solid var(--hec-white);
+  color: var(--hec-white);
+}
+
+.btn-arrow--teal:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* MediaHub Rounded Pill CTA */
+.btn-pill-aqua {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background-color: var(--hec-aqua-pill);
+  color: var(--hec-blue);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0.7rem 1.45rem;
+  border: none;
+  border-radius: 60px;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.btn-pill-aqua:hover {
+  background-color: var(--hec-aqua-hover);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   1. HEC Fixed White Header (75px) + Full-Width #003a70 Mega-Menu Drawer
+   ========================================================================== */
+.hec-header {
+  position: sticky;
+  top: 0;
+  z-index: 950;
+  height: 76px;
+  background-color: var(--hec-white);
+  border-bottom: 1px solid var(--hec-border-light);
+}
+
+.hec-header__inner {
+  position: relative;
+  height: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 0 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hec-header__left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hec-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: transparent;
+  border: none;
+  padding: 0.35rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hec-text);
+}
+
+.hec-menu-btn:hover {
+  color: var(--hec-blue);
+}
+
+.hec-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hec-text);
+}
+
+.hec-mode-switch .is-active {
+  font-weight: 700;
+  color: var(--hec-blue);
+}
+
+.hec-mode-switch .sep {
+  color: var(--hec-border);
+}
+
+/* Centered HEC PARIS style stacked logo */
+.hec-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: var(--hec-blue);
+}
+
+.hec-logo__main {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hec-logo__sub {
+  font-family: var(--font-sans);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.hec-header__right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hec-blue);
+}
+
+.hec-header__right a:hover {
+  text-decoration: underline;
+}
+
+/* Slide-down #003a70 Mega Menu */
+.hec-megamenu {
+  display: none;
+  position: fixed;
+  top: 76px;
+  left: 0;
+  right: 0;
+  z-index: 940;
+  background-color: var(--hec-blue);
+  color: var(--hec-white);
+  padding: 2.5rem 0 3rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.hec-megamenu.is-open {
+  display: block;
+}
+
+.hec-megamenu__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.hec-megamenu__col h4 {
+  font-family: var(--font-condensed);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hec-aqua-pill);
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hec-megamenu__col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.hec-megamenu__col a {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hec-megamenu__col a:hover {
+  color: var(--hec-white);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   2. Hero Banner + Anchored 6-Column Pillar Bar & #003a70 Prompt Box
+   ========================================================================== */
+.hec-hero {
+  position: relative;
+  background-color: var(--hec-white);
+}
+
+.hec-hero__visual {
+  position: relative;
+  height: clamp(360px, 56vh, 540px);
+  background:
+    radial-gradient(ellipse 90% 80% at 75% 20%, rgba(5, 170, 187, 0.32), transparent 60%),
+    radial-gradient(ellipse 75% 70% at 20% 80%, rgba(3, 168, 216, 0.25), transparent 60%),
+    linear-gradient(175deg, #6ba4cf 0%, #296297 38%, #0a3257 76%, #031d35 100%);
+  overflow: hidden;
+}
+
+#hero-horizon-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hec-hero__atmosphere {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-hec);
+  margin: 0 auto;
+  padding: 3rem 1.25rem 0;
+  color: var(--hec-white);
+}
+
+.hec-hero__tag {
+  display: inline-block;
+  background: rgba(3, 29, 53, 0.62);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.35rem 0.85rem;
+  font-family: var(--font-condensed);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hec-aqua-pill);
+}
+
+.hec-hero__caption {
+  font-family: var(--font-condensed);
+  font-size: clamp(2.3rem, 4.8vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  max-width: 18ch;
+  margin: 0.85rem 0 0;
+  text-shadow: 0 4px 24px rgba(3, 29, 53, 0.45);
+}
+
+/* Signature HEC Anchored Two-Tier Overlay Block */
+.top-home-content {
+  position: relative;
+  z-index: 10;
+  max-width: 980px;
+  margin: -95px auto 0;
+  padding: 0 1.25rem;
+}
+
+.top-home-links {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  background: var(--hec-white);
+  box-shadow: 0 12px 35px rgba(0, 58, 112, 0.12);
+}
+
+.top-home-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.05rem 0.7rem;
+  font-family: var(--font-condensed);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-right: 1px solid var(--hec-blue);
+  border-bottom: 1px solid var(--hec-blue);
+  transition: background-color var(--transition);
+}
+
+.top-home-link:last-child {
+  border-right: none;
+}
+
+.top-home-link:hover {
+  background-color: var(--hec-aqua-bg);
+}
+
+.top-home-link--1 { color: var(--pillar-1); }
+.top-home-link--2 { color: var(--pillar-2); }
+.top-home-link--3 { color: var(--pillar-3); }
+.top-home-link--4 { color: var(--pillar-4); }
+.top-home-link--5 { color: var(--pillar-5); }
+.top-home-link--6 { color: var(--pillar-6); }
+
+.top-home-prompt {
+  background-color: var(--hec-blue);
+  color: var(--hec-white);
+  padding: 2.35rem 2.25rem;
+  text-align: center;
+}
+
+.top-home-prompt__title {
+  font-family: var(--font-condensed);
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.65rem;
+}
+
+.top-home-prompt__sub {
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 68ch;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   3. Lead Thesis Band (Mirrors HEC Institute .lead-news-block)
+   ========================================================================== */
+.lead-thesis-section {
+  padding: 3.75rem 0 0;
+}
+
+.lead-news-block {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  padding: 3.25rem 0;
+  background:
+    linear-gradient(115deg, rgba(0, 58, 112, 0.08) 0%, rgba(5, 170, 187, 0.14) 50%, rgba(3, 29, 53, 0.86) 100%),
+    repeating-linear-gradient(90deg, rgba(0, 58, 112, 0.04) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(0deg, rgba(0, 58, 112, 0.04) 0 1px, transparent 1px 64px);
+  background-color: #dbeaf9;
+}
+
+.lead-news-block__inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.lead-news-card {
+  background-color: var(--hec-gray-50);
+  padding: 2.5rem 2.35rem;
+  border-radius: 0;
+  box-shadow: 0 14px 36px rgba(0, 58, 112, 0.12);
+}
+
+.lead-news-card__h4 {
+  font-family: var(--font-condensed);
+  font-size: clamp(1.95rem, 3vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.06;
+  text-transform: uppercase;
+  color: var(--hec-blue);
+  margin: 0 0 1rem;
+}
+
+.lead-news-card p {
+  margin: 0 0 1.4rem;
+  color: var(--hec-text);
+}
+
+.lead-comparison-panel {
+  background: rgba(3, 29, 53, 0.88);
+  color: var(--hec-white);
+  padding: 2rem;
+  border-left: 4px solid var(--hec-support);
+}
+
+.lead-comparison-panel h3 {
+  font-family: var(--font-condensed);
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hec-aqua-pill);
+  margin: 0 0 1rem;
+}
+
+.contrast-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  font-size: 0.88rem;
+}
+
+.contrast-col strong {
+  display: block;
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+
+.contrast-col ul {
+  margin: 0;
+  padding-left: 1rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.contrast-col li + li {
+  margin-top: 0.35rem;
+}
+
+.hec-divider {
+  border: 0;
+  border-top: 1px solid var(--hec-border-light);
+  margin: 3.25rem auto 0;
+  max-width: var(--container-hec);
+}
+
+/* ==========================================================================
+   4. MediaHub "Dare" Soft-Aqua Observatory Band (#f2f9fe + Rounded 16-20px)
+   ========================================================================== */
+.dare-section {
+  background-color: var(--hec-aqua-bg);
+  padding: 4rem 0 4.5rem;
+}
+
+.dare-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.dare-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+}
+
+.dare-brand__title {
+  font-family: var(--font-condensed);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hec-blue);
+}
+
+.dare-brand__script {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--hec-support);
+}
+
+.dare-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--hec-meta);
+  font-size: 0.98rem;
+}
+
+/* Rounded 20px Featured Observatory Card (mirrors .bk-hero-page--accueil) */
+.dare-featured-shell {
+  background: var(--hec-white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(3, 29, 53, 0.12);
+  border: 1px solid #d5e6f5;
+}
+
+.dare-featured-banner {
+  background: linear-gradient(180deg, var(--hec-deep-2) 0%, var(--hec-deep-1) 100%);
+  color: var(--hec-white);
+  padding: 2rem 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.dare-featured-banner__meta {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hec-aqua-pill);
+}
+
+.dare-featured-banner h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0.35rem 0 0.45rem;
+  color: var(--hec-white);
+}
+
+.dare-featured-banner p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 64ch;
+  font-size: 0.94rem;
+}
+
+/* Controls inside Dare Observatory */
+.observatory-toolbar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 1.35rem 1.75rem;
+  background: var(--hec-aqua-card);
+  border-bottom: 1px solid #cbe0f2;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--hec-blue);
+}
+
+.control-value {
+  font-family: var(--font-mono);
+  color: var(--sem-crimson);
+}
+
+.control-select {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #b8d1e8;
+  border-radius: 6px;
+  background: var(--hec-white);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--hec-text-dark);
+}
+
+.control-range {
+  accent-color: var(--hec-blue);
+  width: 100%;
+}
+
+.control-hint {
+  font-size: 0.72rem;
+  color: var(--hec-meta);
+}
+
+.observatory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.95rem 1.75rem;
+  background: var(--hec-white);
+  border-bottom: 1px solid #e1edf7;
+}
+
+.action-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.btn-sim {
+  padding: 0.52rem 1rem;
+  border-radius: 60px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid var(--hec-blue);
+  background: var(--hec-white);
+  color: var(--hec-blue);
+  transition: all var(--transition);
+}
+
+.btn-sim:hover {
+  background: var(--hec-aqua-bg);
+}
+
+.btn-sim--primary {
+  background: var(--hec-blue);
+  color: var(--hec-white);
+}
+
+.btn-sim--primary:hover {
+  background: var(--hec-blue-dark);
+}
+
+.sim-badge-note {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--hec-meta);
+}
+
+/* KPI Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid #e1edf7;
+}
+
+.kpi-cell {
+  padding: 1.05rem 1.25rem;
+  border-right: 1px solid #e1edf7;
+}
+
+.kpi-cell:last-child {
+  border-right: none;
+}
+
+.kpi-cell__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hec-meta);
+}
+
+.kpi-cell__value {
+  font-family: var(--font-condensed);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--hec-blue);
+  line-height: 1.1;
+  margin-top: 0.2rem;
+}
+
+.kpi-cell__value--emerald { color: var(--sem-emerald); }
+.kpi-cell__value--crimson { color: var(--sem-crimson); }
+
+.kpi-cell__delta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--hec-meta);
+  margin-top: 0.2rem;
+}
+
+.observatory-charts {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  border-bottom: 1px solid #e1edf7;
+}
+
+.chart-panel {
+  padding: 1.35rem 1.5rem;
+}
+
+.chart-panel:first-child {
+  border-right: 1px solid #e1edf7;
+}
+
+.chart-panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.chart-panel__title {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--hec-blue);
+  margin: 0;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  color: var(--hec-meta);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.legend-swatch {
+  width: 11px;
+  height: 3px;
+  display: inline-block;
+}
+
+.canvas-frame {
+  background: #fbfdff;
+  border: 1px solid #dbe8f4;
+  border-radius: 10px;
+  padding: 0.5rem;
+}
+
+#gp-canvas,
+#trajectory-canvas {
+  width: 100%;
+  height: 270px;
+}
+
+.observatory-bottom {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+.feature-panel {
+  padding: 1.35rem 1.5rem;
+  border-right: 1px solid #e1edf7;
+}
+
+.log-panel {
+  padding: 1.35rem 1.5rem;
+  background: var(--hec-deep-1);
+  color: #e4eff9;
+}
+
+.panel-subhead {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--hec-blue);
+  margin: 0 0 0.7rem;
+}
+
+.log-panel .panel-subhead {
+  color: var(--hec-white);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  max-height: 260px;
+  border: 1px solid #dbe8f4;
+  border-radius: 8px;
+}
+
+.telemetry-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.telemetry-table th {
+  position: sticky;
+  top: 0;
+  background: var(--hec-blue);
+  color: var(--hec-white);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.telemetry-table td {
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid #e8f0f8;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.telemetry-table tr.is-prefetched { background: rgba(5, 170, 187, 0.12); }
+.telemetry-table tr.is-last-hit { background: rgba(14, 124, 102, 0.11); }
+
+.tag {
+  display: inline-block;
+  padding: 0.12rem 0.42rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.tag--warm { background: #e3f5ef; color: var(--sem-emerald); }
+.tag--cold { background: #eff3f8; color: var(--hec-meta); }
+.tag--prefetch { background: var(--hec-aqua-pill); color: var(--hec-blue); }
+
+.stream-log {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.log-entry {
+  padding: 0.4rem 0.6rem;
+  border-left: 2px solid var(--hec-about-2);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.log-entry--hit { border-left-color: #34d399; }
+.log-entry--miss { border-left-color: #f87171; }
+.log-entry--prefetch { border-left-color: var(--hec-aqua-pill); }
+
+/* 4-Card MediaHub Row (1 Vertical Frosted Card + 3 Horizontal #e3eff7 Cards) */
+.dare-cards-row {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.bk-card--vertical {
+  position: relative;
+  min-height: 290px;
+  border-radius: 16.47px;
+  overflow: hidden;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--hec-white);
+  background:
+    linear-gradient(180deg, rgba(3, 29, 53, 0.25) 0%, rgba(0, 0, 0, 0.82) 100%),
+    radial-gradient(circle at 75% 20%, #05aabb 0%, #0a3257 60%, #031d35 100%);
+}
+
+.bk-glass-pill {
+  align-self: flex-start;
+  background: rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bk-card--vertical h3 {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 0.45rem;
+}
+
+.bk-card--vertical p {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0;
+}
+
+.bk-card--horizontal {
+  background-color: var(--hec-aqua-card);
+  border-radius: 16.47px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition);
+}
+
+.bk-card--horizontal:hover {
+  transform: translateY(-3px);
+}
+
+.bk-card__thumb {
+  height: 112px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--hec-deep-2), var(--hec-about-2));
+  display: flex;
+  align-items: flex-end;
+  padding: 0.75rem;
+  color: var(--hec-aqua-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.bk-card__body {
+  padding: 0.95rem 0.9rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.bk-card__body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hec-blue);
+  margin: 0 0 0.5rem;
+}
+
+.bk-card__meta {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--hec-meta);
+}
+
+/* ==========================================================================
+   5. Research Monographs — HEC 3-Column Staggered Overlapping Grid (0px Corners)
+   ========================================================================== */
+.news-section {
+  padding: 4.5rem 0;
+  background: var(--hec-white);
+}
+
+.news-staggered-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--hec-border-light);
+}
+
+.article-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.article-item__visual {
+  height: 215px;
+  background: linear-gradient(135deg, var(--hec-blue), var(--hec-about-2));
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  color: var(--hec-white);
+}
+
+.article-item__visual--teal {
+  background: linear-gradient(135deg, var(--hec-deep-2), var(--hec-support));
+}
+
+.article-item__content {
+  background: var(--hec-white);
+  padding: 1.75rem 1.5rem;
+  position: relative;
+}
+
+.article-item--overlapped .article-item__content {
+  width: 84%;
+  margin-top: -52px;
+  z-index: 2;
+  padding-top: 1.35rem;
+}
+
+.article-item__title {
+  font-family: var(--font-condensed);
+  font-size: 1.48rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--hec-blue);
+  margin: 0.75rem 0 0.65rem;
+}
+
+.article-item__excerpt {
+  font-size: 0.9rem;
+  color: var(--hec-muted);
+  margin: 0 0 1.1rem;
+}
+
+/* Expandable Full Equation Reader Drawer */
+.monograph-reader {
+  margin-top: 2rem;
+  background: var(--hec-gray-50);
+  border: 1px solid var(--hec-border-light);
+  border-left: 4px solid var(--hec-blue);
+  padding: 2rem;
+}
+
+.monograph-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tab-btn {
+  background: var(--hec-white);
+  border: 1px solid var(--hec-border);
+  border-radius: 0;
+  padding: 0.55rem 1.05rem;
+  font-family: var(--font-condensed);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--hec-text);
+}
+
+.tab-btn.is-active {
+  background: var(--hec-blue);
+  color: var(--hec-white);
+  border-color: var(--hec-blue);
+}
+
+.monograph-panel {
+  display: none;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+}
+
+.monograph-panel.is-active {
+  display: grid;
+}
+
+.equation-box {
+  background: var(--hec-white);
+  border: 1px solid var(--hec-border-light);
+  border-left: 3px solid var(--hec-support);
+  padding: 0.95rem 1.15rem;
+  margin: 1rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--hec-blue);
+  overflow-x: auto;
+}
+
+.spec-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+}
+
+.spec-list li strong {
+  display: block;
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--hec-blue);
+}
+
+.section-cta-right {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.75rem;
+}
+
+/* ==========================================================================
+   6. System Architecture — #296297 Steel Band + 3-Col Bottom-Bar Cards
+   ========================================================================== */
+.arch-header-band {
+  padding: 4rem 0 1.5rem;
+  background: var(--hec-white);
+}
+
+.arch-steel-band {
+  background-color: var(--hec-about-2);
+  padding: 2.75rem 0;
+}
+
+.arch-featured-card {
+  background: var(--hec-white);
+  padding: 2.25rem;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2rem;
+  align-items: start;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+}
+
+.arch-featured-card h3 {
+  font-family: var(--font-condensed);
+  font-size: 1.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--hec-blue);
+  margin: 0.6rem 0 0.75rem;
+}
+
+.arch-featured-file {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--hec-about-2);
+  font-weight: 600;
+}
+
+.code-block {
+  background: var(--hec-deep-1);
+  color: #dbeaf9;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  margin: 0;
+}
+
+/* Lower Event-Style 3-Column Selector Row with 117px x 5px Bottom Accent Bar */
+.arch-cards-band {
+  padding: 2.75rem 0 4rem;
+  background: var(--hec-white);
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.event-item {
+  position: relative;
+  text-align: left;
+  background: var(--hec-white);
+  border: none;
+  border-bottom: 1px solid var(--hec-border);
+  padding: 0 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.event-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 117px;
+  height: 5px;
+  background-color: var(--hec-blue);
+  transition: width var(--transition);
+}
+
+.event-item:hover::after,
+.event-item.is-selected::after {
+  width: 100%;
+}
+
+.event-item__title {
+  font-family: var(--font-condensed);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--hec-blue);
+  margin: 0.75rem 0 0.45rem;
+}
+
+.event-item__desc {
+  font-size: 0.88rem;
+  color: var(--hec-muted);
+  margin: 0 0 1rem;
+}
+
+/* ==========================================================================
+   7. 2-Column Benchmark Overlay Cards + #05aabb Teal Split Impact Band
+   ========================================================================== */
+.benchmarks-section {
+  padding: 1rem 0 4.5rem;
+  background: var(--hec-white);
+}
+
+.promo-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.promo-tile {
+  position: relative;
+  min-height: 270px;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--hec-white);
+  background: linear-gradient(135deg, var(--hec-deep-1), var(--hec-about-2));
+}
+
+.promo-tile--alt {
+  background: linear-gradient(135deg, #0b2d4d, #1a4e7a);
+}
+
+.promo-tile__kicker {
+  font-family: var(--font-condensed);
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-bottom: 0.45rem;
+  position: relative;
+  display: inline-block;
+}
+
+.promo-tile__kicker::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 34px;
+  height: 2px;
+  background: var(--hec-white);
+}
+
+.promo-tile h3 {
+  font-family: var(--font-condensed);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.promo-tile p {
+  margin: 0 0 1.25rem;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.92rem;
+}
+
+/* Asymmetric Split: 2/3 API Table + 1/3 Solid #05aabb Teal Impact Box */
+.impact-split {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.api-box {
+  border: 1px solid var(--hec-border-light);
+  background: var(--hec-gray-50);
+  padding: 1.75rem;
+}
+
+.api-box h3 {
+  font-family: var(--font-condensed);
+  font-size: 1.55rem;
+  text-transform: uppercase;
+  color: var(--hec-blue);
+  margin: 0 0 1rem;
+}
+
+.api-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  background: var(--hec-white);
+}
+
+.api-table th {
+  background: var(--hec-blue);
+  color: var(--hec-white);
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  font-family: var(--font-condensed);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.api-table td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--hec-border-light);
+}
+
+.api-table code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--hec-blue);
+}
+
+.teal-impact-box {
+  background-color: var(--hec-support);
+  color: var(--hec-white);
+  padding: 2.25rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.teal-impact-box h3 {
+  font-family: var(--font-condensed);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.08;
+  text-transform: uppercase;
+  margin: 0 0 0.85rem;
+}
+
+.teal-impact-stat {
+  background: rgba(255, 255, 255, 0.16);
+  padding: 0.9rem 1rem;
+  margin: 1rem 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   8. Authentic HEC Paris 25% / 75% Architectural Footer
+   ========================================================================== */
+.hec-footer {
+  background-color: var(--hec-blue);
+  color: var(--hec-white);
+  display: grid;
+  grid-template-columns: 26% 74%;
+}
+
+.hec-footer__brand-col {
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(5, 170, 187, 0.25), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 28px),
+    var(--hec-blue-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.hec-footer__brand-col .hec-logo__main,
+.hec-footer__brand-col .hec-logo__sub {
+  color: var(--hec-white);
+}
+
+.hec-footer__main-col {
+  padding: 3rem 3rem 2rem;
+}
+
+.hec-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.hec-footer__cols h4 {
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 0.75rem;
+  color: var(--hec-aqua-pill);
+}
+
+.hec-footer__cols ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+}
+
+.hec-footer__cols a {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.hec-footer__cols a:hover {
+  color: var(--hec-white);
+  text-decoration: underline;
+}
+
+.hec-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.stack-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-family: var(--font-condensed);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+
+.stack-badges span {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 0.2rem 0.55rem;
+}
+
+/* ==========================================================================
+   9. Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1060px) {
+  .top-home-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lead-news-block__inner,
+  .observatory-charts,
+  .observatory-bottom,
+  .dare-cards-row,
+  .news-staggered-grid,
+  .monograph-panel,
+  .arch-featured-card,
+  .event-grid,
+  .promo-two-col,
+  .impact-split,
+  .hec-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .observatory-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .article-item--overlapped .article-item__content {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .hec-megamenu__grid,
+  .hec-footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .top-home-content {
+    margin-top: -32px;
+  }
+
+  .top-home-links,
+  .observatory-toolbar,
+  .kpi-strip,
+  .contrast-row,
+  .hec-megamenu__grid,
+  .hec-footer__cols {
+    grid-template-columns: 1fr;
+  }
+
+  .hec-mode-switch,
+  .hec-header__right {
+    display: none;
+  }
+
+  .hec-footer__main-col {
+    padding: 2rem 1.5rem;
+  }
+}
